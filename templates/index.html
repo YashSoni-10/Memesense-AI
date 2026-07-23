@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemeSense AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="static/favicon.png">
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js'></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/styles.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">MemeSense AI</div>
+            <div class="status-indicator" id="connectionStatus"></div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <h1 class="hero-title">Your Vibe, Visualized.</h1>
+            <p class="hero-subtitle">Don't search by keywords search by feelings. Powered by AI to understand what you really mean.</p>
+        </section>
+
+        <section class="interaction-zone">
+            <div class="glass-card" id="analysisCard">
+                
+                <div class="tabs">
+                    <button class="tab-btn active" id="tabRecommend" onclick="switchTab('recommend')">Find Meme</button>
+                    <button class="tab-btn" id="tabAnalyze" onclick="switchTab('analyze')">Analyze Meme</button>
+                </div>
+
+                <!--Find MEME-->
+                <div id="recommend-view" class="view-section">
+                    <div class="recommend-layout">
+                        <div class="search-container">
+                            <h3 class="upload-text">Find Memes by Vibe</h3>
+                            <p class="upload-hint" style="margin-bottom: 20px;">Describe your situation, and we'll match the emotion.</p>
+                            
+                            <div class="input-group">
+                                <input type="text" id="vibeInput" class="vibe-input" placeholder="e.g. My code worked on the first try">
+                                <button class="action-button" onclick="getRecommendations()">Search</button>
+                            </div>
+                        </div>
+                        <div id="meme-results-grid" class="meme-grid"></div>
+                    </div>
+                </div>
+
+                
+                <!--Analyze MEME-->
+                <div id="analyze-view" class="view-section hidden">
+                    
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h3 class="upload-text">Upload Meme</h3>
+                        <p class="upload-hint">AI-powered sentiment analysis for memes, Just drag & drop or click to browse</p>
+                        <input type="file" id="fileInput" hidden accept="image/*">
+                    </div>
+
+                    <div class="scanning-zone hidden" id="scanningZone">
+                        <div class="scanning-image-container">
+                            <img src="" alt="Scanning..." id="scanningImage">
+                            <div class="scan-line"></div>
+                        </div>
+                        <p class="scanning-status" id="scanningStatus">Initializing OCR...</p>
+                    </div>
+
+                    <div class="results-zone hidden" id="resultsZone">
+                        <div class="results-layout">
+                            <div class="results-image">
+                                <img src="" alt="Analyzed Meme" id="resultImage">
+                            </div>
+                            <div class="results-data">
+                                <div class="data-section">
+                                    <h3 class="data-label">Detected Text</h3>
+                                    <div class="text-block" id="detectedText">
+                                        </div>
+                                </div>
+                                <div class="data-section">
+                                    <h3 class="data-label">Sentiment</h3>
+                                    <span class="sentiment-badge" id="sentimentBadge"></span>
+                                </div>
+                                <div class="data-section">
+                                    <h3 class="data-label">Confidence</h3>
+                                    <div class="confidence-container">
+                                        <div class="confidence-bar">
+                                            <div class="confidence-fill" id="confidenceFill"></div>
+                                        </div>
+                                        <span class="confidence-value" id="confidenceValue">0%</span>
+                                    </div>
+                                </div>
+                                <button class="reset-button" id="resetButton">Analyze Another</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> </section> <footer class="footer">
+            <div class="footer-content">
+                <p class="copyright">&copy; 2026 MemeSense AI</p>
+                <div class="footer-links">
+                    <a href="/terms" class="footer-link">Terms</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>
